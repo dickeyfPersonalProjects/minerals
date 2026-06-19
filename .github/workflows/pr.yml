@@ -35,7 +35,7 @@ jobs:
       MINIO_SECRET_KEY: minioadmin
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       # MinIO is started via `docker run` rather than a GHA service container
       # because the official `minio/minio` image requires `server /data` as its
@@ -134,7 +134,7 @@ jobs:
     name: Frontend
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Detect frontend
         id: detect
@@ -216,7 +216,7 @@ jobs:
     name: Trivy scan (non-gating)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Trivy filesystem + config + secret scan
         continue-on-error: true
@@ -245,7 +245,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: docker compose up
         # Per mi-8ky, the default-mode contract is: this single command
@@ -371,7 +371,7 @@ jobs:
     env:
       RATE_LIMIT_ENABLED: "false"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: hashicorp/setup-terraform@v4
         with:
