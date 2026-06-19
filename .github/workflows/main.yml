@@ -43,7 +43,7 @@ jobs:
       MINIO_SECRET_KEY: minioadmin
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       # MinIO is started via `docker run` rather than a GHA service container
       # because the official `minio/minio` image requires `server /data` as its
@@ -194,7 +194,7 @@ jobs:
     # we just removed: baseline-coverage build + 2×30s fuzztime + overhead.
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-go@v6
         with:
@@ -241,7 +241,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: docker compose up
         # Per mi-8ky, the default-mode contract is: this single command
@@ -319,7 +319,7 @@ jobs:
       present: ${{ steps.dockerfile.outputs.present }}
       web: ${{ steps.dockerfile.outputs.web }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - id: dockerfile
         run: |
@@ -350,7 +350,7 @@ jobs:
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Prepare platform pair
         run: |
@@ -465,7 +465,7 @@ jobs:
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Prepare platform pair
         run: |
