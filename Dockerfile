@@ -23,7 +23,7 @@ ENV BUILD_DATE=${BUILD_DATE}
 RUN npm run build
 
 # Stage 2: build the Go binary, embedding dist/
-FROM docker.io/library/golang:1.26-alpine AS backend
+FROM docker.io/library/golang:1.27-alpine AS backend
 WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
